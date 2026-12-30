@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ThemeToggle, Wordmark } from "@/components/portfolio-shell";
 import { BothWin, Field, Growth, LookCloser, MirrorAndRoot, Queue, SaleLoop, Teachers, ThrownOut, TryIt } from "./drawings";
 import "../reading.css";
 import "./chapter.css";
 
 const title = "how to sell anything to anybody, chapter 01 · ramaa";
-const description = "notes on chapter 1 of Joe Girard's book: a sale is a loop, not a moment.";
+const description = "chapter 1 of Joe Girard's book, retold with drawings.";
 
 export const metadata: Metadata = {
   title,
@@ -18,213 +17,152 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-function Part({ title, scene, note, real, children }: { title: string; scene: ReactNode; note?: string; real: string; children: ReactNode }) {
-  return (
-    <section className="ch-part">
-      <h2>{title}</h2>
-      <figure className="ch-figure">
-        {scene}
-        {note && <figcaption>{note}</figcaption>}
-      </figure>
-      {children}
-      <p className="ch-real">
-        <strong>in real life.</strong> {real}
-      </p>
-    </section>
-  );
-}
-
-const rides = [
-  ["a car", "let them drive it"],
-  ["a house", "walk them through the model home"],
-  ["a suit", "put it on them"],
-  ["a kitchen", "cook them a meal in it"],
-  ["a vacuum", "throw dirt on the floor, then clean it"],
-  ["a mattress", "get them to lie down"],
-  ["life insurance", "ask to see the family photos, and leave them on the table"],
-];
-
-const keep = [
-  ["check who is teaching", "advice from someone who has done the job beats advice that sounds good."],
-  ["drop the self-pity", "a bad start is only a start. feeling sorry for yourself keeps you there."],
-  ["fix the cause, not the words", "find the wrong belief and where it came from before you replace it."],
-  ["run the loop", "begin before you meet them, carry on after they pay."],
-  ["plant after every harvest", "each sale should start the next one."],
-  ["win the money and the friend", "one without the other does not last."],
-  ["find your test drive", "let people feel the thing instead of hearing about it."],
-];
-
 export default function ChapterPage() {
   return (
     <div className="rd ch">
-      <div className="rd-band">
-        <header className="rd-bar">
-          <Wordmark />
-          <ThemeToggle />
-        </header>
-        <div className="rd-hero">
-          <p className="ch-back">
-            <Link href="/reading">all reading</Link>
-          </p>
-          <h1 className="rd-h1 ch-title">how to sell anything to anybody</h1>
-          <p className="rd-text">by Joe Girard, with Stanley H. Brown. chapter 01, the introduction, pages 1 to 9.</p>
-        </div>
-      </div>
+      <header className="rd-bar">
+        <Wordmark />
+        <ThemeToggle />
+      </header>
 
       <main>
-        <p className="ch-thesis">
-          a sale is not a moment. it is a loop you keep alive, and you can&apos;t keep it alive while you feel sorry for yourself.
-        </p>
-        <p className="ch-lead">each part below is one idea from the chapter: what he says, drawn, and then what it looks like in real life. for the real life part, picture someone who builds websites for clients.</p>
+        <div className="ch-head">
+          <Link href="/reading">all reading</Link>
+          <h1>How to sell anything to anybody</h1>
+          <p>Chapter one of Joe Girard&apos;s book, retold. The original was written with Stanley H. Brown and came out in 1977.</p>
+        </div>
 
-        <Part
-          title="learn from someone who did the job"
-          scene={<Teachers />}
-          note="one of them wrote about selling. the other one is selling."
-          real="before you pay for a course on winning clients, ask the teacher when they last won one."
-        >
-          <p>
-            Girard opens by picking a fight with other sales books. most of their authors, he says, never sold much except the books. they are writers and trainers, so the advice sounds
-            fine and still misses something.
+        <section>
+          <p className="ch-first"> In 1963 a man who had failed at nearly everything he had tried got a job selling Chevrolets near Detroit. By his own count he had already been thrown out of about forty others.
           </p>
-          <p>
-            his own claim is simple. he sold new cars and trucks to ordinary people, one at a time, face to face, every day, because that was how he ate. so the first lesson comes before any
-            technique: ask what your teacher has actually done.
+          <p> Three years later he was selling more cars and trucks at retail than anyone else in the world, and he went on doing it year after year. His name was Joe Girard, and in the first nine pages of his book he mostly wants you to know why you should believe a word he says.
           </p>
-        </Part>
+          <p> It&apos;s a loud opening. He boasts, he picks fights, he makes promises. Underneath the noise, though, almost everything he teaches later is already here in a small form, and it is worth going through slowly.
+          </p>
+        </section>
 
-        <Part
-          title="the start doesn't decide the end"
-          scene={<ThrownOut />}
-          note="school, about 40 jobs, the army. he got thrown out of all of them."
-          real="forty rejected applications is a count, not a verdict. fix one thing and send the next."
-        >
-          <p>
-            he says he spent his first 35 years as the world&apos;s biggest loser, and he brings evidence. thrown out of high school. thrown out of about 40 jobs. 97 days in the army. two attempts
-            at crime, both failures. then a small business that nearly went bankrupt because he believed the wrong person.
+        <section>
+          <h2>Who is doing the teaching</h2>
+          <p> He starts with the other books on the shelf. You have probably read a few of them, he says, and they sounded fine. They may even have helped a little. But something felt off, and he thinks he knows what it was. Most of the people who wrote them never sold very much, apart from the books.
           </p>
-          <p>
-            he started selling cars in 1963. three years later he had more than doubled his first year. his point is not that failing is good for you. it is that self-pity is the trap, because
-            it kills the exact things you need to get out.
+          <Teachers />
+          <p> He isn&apos;t cruel about it. They have to make a living too. His complaint is that they were never out there on an ordinary Tuesday, needing a sale in order to buy dinner. He was. He sold new cars one at a time, standing in front of one person, to the same sort of people you and I would be selling to.
           </p>
+          <p> You can carry this well beyond selling. Before taking advice, it helps to ask when the person giving it last did the thing themselves. If someone offers to teach you how to find clients, ask about the last client they found. A good teacher will enjoy the question.
+          </p>
+        </section>
+
+        <section>
+          <h2>Thirty-five bad years</h2>
+          <p> Then he tells you about his life before the cars, and he doesn&apos;t tidy it up. He was thrown out of high school. He lost job after job. The army kept him for ninety-seven days. He tried being a crook, twice, and was no good at that either: the first attempt got him a frightening night in juvenile detention, and the second fell apart for lack of evidence.
+          </p>
+          <ThrownOut />
+          <p> When he finally had a small business that brought in steady money, he tried to make it bigger, trusted a man he had no reason to trust, and ended up owing more than he had ever seen in one place.
+          </p>
+          <p> You start to feel sorry for him, and he knows it. He says he felt sorry for himself as well, for years, and that this was the real trouble. Self-pity is comfortable. It gives you a reason for everything that has gone wrong, and it asks for nothing in return, so you can live inside it for a very long time. Meanwhile it eats the energy you would need to climb out.
+          </p>
+          <p>Here is what happened once he stopped. These are the vehicles he sold in his first year, and then in his fourth.</p>
           <Growth />
-        </Part>
+          <p> The forty jobs were still behind him in 1966, exactly as they had been in 1963. He had stopped using them as an excuse.
+          </p>
+        </section>
 
-        <Part
-          title="fix the belief before the words"
-          scene={<MirrorAndRoot />}
-          note="words cover the weed. finding the root removes it."
-          real="if you think you are bad at selling, it probably started with one awkward call. find that call, and look at what really went wrong."
-        >
-          <p>
-            plenty of books hand you a good attitude and tell you to say it to the mirror each morning. Girard thinks that is about as useful as a lucky charm, because you never learn why you
-            think the way you do.
+        <section>
+          <h2>The man in the mirror</h2>
+          <p> A lot of sales advice comes down to talking to yourself. Stand in front of the mirror every morning, say that you are a winner, and keep saying it until it takes. Girard has no patience for this. He puts it in the same drawer as rubbing a rabbit&apos;s foot.
           </p>
-          <p>
-            he works the other way round. find the wrong attitude, find how you got it, and be honest about why you hold on to it. then the better one is yours, and not a line you memorised.
+          <MirrorAndRoot />
+          <p> His objection is a practical one. If you believe something unhelpful about yourself, you picked that belief up somewhere, and you have some reason for holding on to it. Saying a nicer sentence over the top leaves all of that where it was. So he works from the other end. Find the belief first. Then try to remember where it came from, and then ask, as honestly as you can manage, what it has been doing for you.
           </p>
-        </Part>
+          <p> Say you&apos;re convinced that you are bad at selling. Go back far enough and there may be one phone call at the bottom of it, one afternoon when somebody was short with you and you decided this wasn&apos;t for people like you. Looked at now, it was one phone call. Perhaps the other person was having a bad day. Perhaps you hadn&apos;t prepared. You can do something about either of those.
+          </p>
+          <p>He is clear that nobody can do this part for you, and that everything else in the book rests on it.</p>
+        </section>
 
-        <Part
-          title="the sale is a loop"
-          scene={<SaleLoop />}
-          real="you hand over the finished site and get paid. a month later, ask how it is doing. that message starts the next job."
-        >
-          <p>
-            this is the centre of the chapter. the work begins long before you see the customer and carries on long after they pay. if you think it is over when their tail lights leave the lot,
-            you lose sales you never even hear about.
+        <section>
+          <h2>After the tail lights</h2>
+          <p> Car salesmen have a saying that the sale is over when you see the customer&apos;s tail lights. The papers are signed, the money is in, the car turns out of the lot and you go back inside. Girard thinks this one idea has cost people more sales than they will ever know about.
           </p>
-        </Part>
+          <SaleLoop />
+          <p> For him the sale begins long before he meets anyone, in all the small work that leads a person to walk in and ask for him. It carries on through the talk and the test drive and the signature. Then the car leaves, and he keeps going, because in three or four years that same person will need another car, and they will either think of Joe or they won&apos;t.
+          </p>
+          <p> If you make things for clients, you know the moment he means. The work is delivered, the invoice is paid, and it feels natural to close the folder. A month later you could write and ask how it&apos;s going, whether anything broke, whether people are using it. It takes five minutes. Very few people do it, and it is remembered.
+          </p>
+        </section>
 
-        <Part
-          title="keep planting"
-          scene={<Field />}
-          note="something is always being planted, and something is always ready."
-          real="each time you finish a project, ask for one introduction. do it in the busy months too, because that is when nobody does."
-        >
-          <p>
-            he compares his system to farming in a place where things grow all year. every sale you harvest, you plant something else. do that long enough and there is no quiet season.
+        <section>
+          <h2>A country where things always grow</h2>
+          <p> The best picture in the chapter is a farm. He asks you to imagine a country with no winter, where something is always coming up out of the ground. You plant all the time, so you harvest all the time, and each time you bring something in you put something new in its place.
           </p>
-        </Part>
+          <Field />
+          <p> Most of us work in seasons without meaning to. When things are slow we write to everyone we know. Then the work arrives, we get busy, and the writing stops, and some months later we look up and wonder where everybody went. The quiet spell was planted back when we were too busy to plant anything else.
+          </p>
+          <p> What he is asking for is small and a little dull. Do a bit of it every day, above all on the days when you don&apos;t need to. His own numbers kept rising through recessions and layoffs and long strikes, and he says that the worse things got, the harder he thought about how he worked.
+          </p>
+        </section>
 
-        <Part
-          title="people who come back are the business"
-          scene={<Queue />}
-          note="the six in tinted shirts have bought from him before."
-          real="write to an old client before you write to ten strangers. they already know you deliver."
-        >
-          <p>
-            once the system was running he stopped waiting for strangers to walk in. every buyer asked for him by name, and about six in every ten had bought from him before.
+        <section>
+          <h2>Ask for Joe</h2>
+          <p> In a showroom, the people who wander in off the street are shared out among the salesmen, and most salesmen live on them. Once his system was running, Girard stopped taking his turn. He had no need to. Everyone he sold to had come in and asked for him by name, and out of every ten, about six had bought from him before. In the drawing they are the ones in pink.
           </p>
-          <p>
-            remember that people replace a car every three or four years. if he could bring them back for that, anyone who sells something bought more often has an easier job.
+          <Queue />
+          <p> Six in ten would be a good number for a bakery. He managed it with cars, which people buy every three or four years. If you sell something people want more often than that, he says, you have an easier job than he did.
           </p>
-        </Part>
+          <p> It changes where you look on a slow morning. The usual instinct is to go and find strangers, when there is probably somebody who was happy with your work two years ago and hasn&apos;t heard from you since.
+          </p>
+        </section>
 
-        <Part
-          title="a good sale has no loser"
-          scene={<BothWin />}
-          real="the client gets a site that brings in customers. you get paid, and a person who picks up when you call. if only you won, that was your last job there."
-        >
-          <p>
-            he loves selling the way an athlete loves scoring, with one difference: when it goes right, nobody on the other side loses. the buyer wins too.
+        <section>
+          <h2>Nobody has to lose</h2>
+          <p> He loves selling the way a ballplayer loves a home run, and he says so plainly. But a home run is bad news for the pitcher. When a sale goes well there is no pitcher. One person goes home with the money and the other goes home with a car they wanted, and both of them had a good day.
           </p>
-          <p>
-            he isn&apos;t soft about the world, though. thousands of people sell the same car, and everyone else wants the same money. customers walk in ready to hustle you because they expect
-            you to hustle them. his answer is not to cheat harder. it is to leave with their money and their friendship, because you won&apos;t last with only one.
+          <BothWin />
+          <p> He doesn&apos;t pretend the world is gentle. Thousands of other people were selling that very same Chevrolet, and thousands more wanted the same money for a sofa or a holiday or a swimming pool. The customer who comes through the door is often ready for a fight. He means no harm by it. Somewhere along the way he learned to expect a cheat, and today that's you.
           </p>
-        </Part>
+          <p> You could answer that by being sharper than he is. Girard would rather you sent him home as a friend, and he has a hard-headed reason for it, which is that a business living on money alone runs out of people.
+          </p>
+        </section>
 
-        <Part
-          title="find your test drive"
-          scene={<TryIt />}
-          real="don't describe the website you could build. open a rough one with their name on it, on their own phone."
-        >
-          <p>
-            a car salesman gets you behind the wheel. his claim is that every product has its own version of that. the job is to find the moment where people stop listening and start feeling it.
+        <section>
+          <h2>Let them drive it</h2>
+          <p> Near the end he gives away one piece of the craft. You can describe a car all afternoon, but the thing that sells it is ten minutes behind the wheel. He believes everything has its own version of those ten minutes, and that your job is to find it.
           </p>
-          <dl className="ch-rides">
-            {rides.map(([what, how]) => (
-              <div key={what}>
-                <dt>{what}</dt>
-                <dd>{how}</dd>
-              </div>
-            ))}
-          </dl>
-        </Part>
+          <TryIt />
+          <p> If you sell houses, walk them through the model home. If you sell suits, get the jacket onto their shoulders. Somebody selling kitchens can cook a meal in one, and a mattress only makes sense lying down. The old door-to-door vacuum men used to throw dirt on your carpet and then clean it up while you watched.
+          </p>
+          <p> Life insurance is the hard case, since nobody can try it out. So the salesman asks about the family, and the photographs come out of the wallet, and he leaves them lying on the table while he talks. It&apos;s clever, and a little uncomfortable to read, and it probably works.
+          </p>
+          <p> If you build websites, you might open a rough one with their name already at the top and hand them your phone. They will stop asking what it costs for a moment and start scrolling.
+          </p>
+        </section>
 
-        <Part
-          title="what to doubt"
-          scene={<LookCloser />}
-          real="treat it like any advice. try it on three clients, then decide whether you believe it."
-        >
-          <p>
-            this chapter is a sales pitch, and a good one. he builds trust with records and numbers, admits his worst years, then promises that the system will work for you. notice it working on
-            you while you read.
+        <section>
+          <h2>A few doubts</h2>
+          <p> All of this comes from a man who sold for a living, and the chapter is itself a sale. He shows you his numbers, then his scars, then he guarantees that it will work for you too. You can enjoy how well it is done and still keep a hand on your wallet.
           </p>
-          <p>
-            the guarantee rests on one man&apos;s results. he says he did it all by himself, which is rarely the whole story. and he promises to cover both telling the truth and the value of
-            certain kinds of lies. that one deserves an argument when the chapter comes.
+          <LookCloser />
+          <p> The guarantee rests on one life, in one trade, in one city. He says he did it all by himself, and that is seldom the whole of anyone&apos;s story. He also promises, in passing, to explain the importance of telling the truth and the value of certain kinds of lies. I would like to hear him out on that before I nod along.
           </p>
-        </Part>
+          <p>Still, very little here needs faith. Most of it can be tried in a week, on three people, for the price of a few messages.</p>
+        </section>
 
-        <section className="ch-part ch-keep">
-          <h2>chapter 01 in one place</h2>
+        <section className="ch-keep">
+          <h2>The whole chapter on one page</h2>
           <ol>
-            {keep.map(([name, text], i) => (
-              <li key={name}>
-                <span className="rd-n">{i + 1}</span>
-                <strong>{name}</strong>
-                <span>{text}</span>
-              </li>
-            ))}
+            <li>Learn from people who have done the work themselves, and recently.</li>
+            <li>A bad start is only where you started. Feeling sorry for yourself is what keeps you there.</li>
+            <li>Before you change what you say to yourself, find out where the old belief came from.</li>
+            <li>Begin before you meet the customer, and keep going after they have paid.</li>
+            <li>Plant something every day, especially on the busy ones.</li>
+            <li>Look after the people who already bought from you. They are most of your future.</li>
+            <li>Send people home with a good deal and a good feeling about you.</li>
+            <li>Find the ten minutes that let them feel the thing for themselves.</li>
           </ol>
         </section>
 
         <p className="ch-source">
-          these are notes, not the book. you can read the original chapter in the{" "}
-          <a href="https://catdir.loc.gov/catdir/enhancements/fy0641/2006271894-s.html" target="_blank" rel="noreferrer">
-            sample hosted by the Library of Congress
+          This is a retelling, and the examples about clients and websites are not from the book. You can read Girard&apos;s own first chapter in the{" "}
+          <a href="https://catdir.loc.gov/catdir/enhancements/fy0641/2006271894-s.html" target="_blank" rel="noreferrer"> sample kept by the Library of Congress
           </a>
           .
         </p>

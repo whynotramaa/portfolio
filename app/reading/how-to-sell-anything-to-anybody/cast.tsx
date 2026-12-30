@@ -16,19 +16,21 @@ const tone: Record<Tone, string> = {
 
 const hairs = {
   short: "M-22 -182Q-25 -209 0 -209Q25 -209 22 -182Q15 -196 -4 -195Q-17 -194 -22 -182Z",
-  slick: "M-22 -180Q-27 -206 -6 -210Q26 -214 23 -184Q20 -196 6 -198Q-10 -196 -16 -190Q-18 -184 -22 -180Z",
   long: "M-24 -152Q-32 -210 0 -210Q32 -210 24 -152L16 -154Q22 -188 6 -197Q-15 -194 -15 -154Z",
   bun: "M-22 -182Q-25 -207 0 -207Q25 -207 22 -182Q15 -196 -4 -195Q-17 -194 -22 -182ZM-9 -205A10 10 0 1 1 9 -205Z",
   curly: "M-22 -178C-36 -184 -32 -200 -22 -200C-22 -214 -4 -218 2 -210C12 -218 26 -210 23 -200C34 -196 32 -182 22 -178C20 -190 12 -194 2 -193C-10 -194 -18 -188 -22 -178Z",
   bald: "M-22 -176Q-26 -188 -20 -192Q-17 -184 -19 -174ZM22 -176Q26 -188 20 -192Q18 -184 20 -174Z",
 };
 
+/** Joe is the one with the quiff and the red jacket. */
+const QUIFF = "M-22 -177Q-28 -200 -14 -207Q-4 -220 14 -217Q31 -214 27 -198Q22 -190 8 -196Q-6 -199 -14 -190Q-17 -184 -17 -177Z";
+
 const mouths = {
-  smile: "M-3 -169Q4 -161 12 -169",
-  grin: "M-4 -170H13Q11 -159 4 -159Q-3 -160 -4 -170Z",
-  sad: "M-2 -164Q4 -171 11 -164",
-  flat: "M-2 -167H10",
-  gasp: "M0 -167A4 5 0 1 0 8 -167A4 5 0 1 0 0 -167Z",
+  smile: "M0 -169Q6 -163 12 -169",
+  grin: "M-1 -170H14Q12 -161 6 -161Q0 -162 -1 -170Z",
+  sad: "M2 -165Q7 -170 12 -165",
+  flat: "M2 -167H11",
+  gasp: "M3 -167A3.6 4.4 0 1 0 10.2 -167A3.6 4.4 0 1 0 3 -167Z",
 };
 
 function Tube({ from, limb, fill, width = 15 }: { from: Point; limb: Limb; fill: Tone; width?: number }) {
@@ -47,6 +49,7 @@ export function Person({
   s = 1,
   flip,
   turn = 0,
+  nod = 0,
   joe,
   shirt = "paper",
   legs = "tan",
@@ -63,6 +66,7 @@ export function Person({
   s?: number;
   flip?: boolean;
   turn?: number;
+  nod?: number;
   joe?: boolean;
   shirt?: Tone;
   legs?: Tone;
@@ -91,12 +95,17 @@ export function Person({
           <path className="sc-ink" d="M-2 -143H5L4 -138L7 -121L2 -114L-3 -121L-1 -138Z" />
         </>
       )}
-      <ellipse className="sc" cx={0} cy={-181} rx={21} ry={23} />
-      <path className="sc-ink" d={hairs[joe ? "slick" : hair]} />
-      <circle className="sc-ink" cx={-1} cy={-182} r={2.4} />
-      <circle className="sc-ink" cx={11} cy={-182} r={2.4} />
-      <path className="sc-thin" d="M6 -180L9 -174L5 -173" />
-      <path className="sc-thin" d={mouths[mouth]} />
+      <g transform={`translate(0 -158) rotate(${nod}) scale(1.24) translate(0 158)`}>
+        <path className="sc" d="M-21 -184C-21 -199 -12 -205 1 -205C15 -205 22 -197 22 -183C22 -167 14 -157 2 -157C-12 -157 -21 -168 -21 -184Z" />
+        <circle className="sc-cheek" cx={-5} cy={-173} r={4} />
+        <circle className="sc-cheek" cx={16.5} cy={-173} r={3.4} />
+        <path className="sc-ink" d={joe ? QUIFF : hairs[hair]} />
+        <ellipse className="sc-dot" cx={0} cy={-181} rx={2} ry={2.8} />
+        <ellipse className="sc-dot" cx={12} cy={-181} rx={2} ry={2.8} />
+        <path className="sc-thin" d={mouth === "sad" ? "M-5 -188L2 -191M16 -188L11 -191" : mouth === "gasp" ? "M-4 -192Q0 -195 3 -192M10 -192Q14 -195 17 -192" : "M-4 -189Q0 -191 3 -189M10 -189Q13 -191 16 -189"} />
+        <path className="sc-thin" d="M7 -180Q11 -175 6 -174" />
+        <path className={mouth === "grin" || mouth === "gasp" ? "sc-mouth" : "sc-thin"} d={mouths[mouth]} />
+      </g>
       {held}
       <Tube from={[14, -137]} limb={front} fill={top} />
       <circle className="sc" cx={front[1][0]} cy={front[1][1]} r={7.5} />
@@ -128,23 +137,11 @@ export function Car({ x, y, s = 1, flip, fill = "red", children }: { x: number; 
   );
 }
 
-export function Bubble({ x, y, w, tail, children }: { x: number; y: number; w: number; tail: number; children: string }) {
+/** A tinted room or sky, with solid ground from `ground` down. */
+export function Scene({ label, ground = 292, top = 0, tint, children }: { label: string; ground?: number; top?: number; tint?: boolean; children: ReactNode }) {
   return (
-    <g>
-      <path
-        className="sc"
-        d={`M${x + 12} ${y}H${x + w - 12}Q${x + w} ${y} ${x + w} ${y + 12}V${y + 28}Q${x + w} ${y + 40} ${x + w - 12} ${y + 40}H${tail + 14}L${tail} ${y + 55}L${tail + 1} ${y + 40}H${x + 12}Q${x} ${y + 40} ${x} ${y + 28}V${y + 12}Q${x} ${y} ${x + 12} ${y}Z`}
-      />
-      <text x={x + w / 2} y={y + 27} textAnchor="middle">
-        {children}
-      </text>
-    </g>
-  );
-}
-
-export function Scene({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <svg className="ch-scene" viewBox="0 0 600 340" role="img" aria-label={label}>
+    <svg className={tint ? "ch-scene ch-tint" : "ch-scene"} viewBox={`0 ${top} 600 ${340 - top}`} role="img" aria-label={label}>
+      <path className="sc" style={{ fill: "var(--cover)" }} d={`M-10 ${ground}H610V350H-10Z`} />
       {children}
     </svg>
   );
