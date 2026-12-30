@@ -1,0 +1,72 @@
+/*
+  Design system for /reading.
+  Type:   DM Sans only. Four sizes, two weights. Hierarchy comes from size and grey.
+  Space:  multiples of 4, named 1 to 6.
+  Colour: the site's neutrals. A book's own hue is the only colour, and only on its strip.
+*/
+.rd {
+  /* every shared component on this page falls back to sans too */
+  --serif: var(--sans);
+  --hand: var(--sans);
+  --mono: var(--sans);
+
+  --t-small: 14px;
+  --t-body: 16px;
+  --t-title: clamp(22px, 3.4vw, 26px);
+  --t-display: clamp(44px, 8vw, 64px);
+  --strong: 600;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 48px;
+  --s-6: 88px;
+
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+/* set on the book, because that is where --h lives */
+.rd-book {
+  --book: oklch(0.6 0.15 var(--h));
+  --book-soft: oklch(0.9 0.05 var(--h));
+}
+html[data-theme="dark"] .rd-book {
+  --book: oklch(0.74 0.13 var(--h));
+  --book-soft: oklch(0.36 0.06 var(--h));
+}
+.rd .wordmark { font-size: 18px; font-weight: var(--strong); letter-spacing: -0.02em; }
+
+/* type */
+.rd-display { font-size: var(--t-display); font-weight: var(--strong); line-height: 1; letter-spacing: -0.035em; }
+.rd-title { font-size: var(--t-title); font-weight: var(--strong); line-height: 1.2; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.rd-heading { font-size: var(--t-body); font-weight: var(--strong); }
+.rd-lede { margin-top: var(--s-3); color: var(--muted); }
+.rd-body { max-width: 60ch; }
+.rd-meta { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* layout */
+.rd-main { padding-block: var(--s-6); }
+.rd-totals { margin-top: var(--s-1); }
+.rd-group { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+.rd-heading { padding-bottom: var(--s-2); border-bottom: 1px solid var(--line-2); margin-bottom: calc(var(--s-4) * -1); }
+.rd-empty { padding-top: var(--s-4); border-top: 1px solid var(--line-2); color: var(--muted); }
+.rd-book { display: grid; gap: var(--s-3); }
+
+/* page strip */
+.rd-strip { position: relative; height: 32px; border-radius: 6px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.rd-strip span { position: absolute; inset-block: 0; }
+.rd-strip-read { left: 0; background: var(--book-soft); }
+.rd-strip-session { min-width: 3px; background: var(--book); border-right: 2px solid var(--bg); }
+.rd-count { margin-top: var(--s-2); }
+
+/* session log */
+.rd-log { display: grid; gap: var(--s-3); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
+.rd-log li { display: grid; grid-template-columns: 112px 1fr auto; gap: var(--s-3); align-items: baseline; }
+.rd-note { max-width: 56ch; color: var(--muted); }
+@media (max-width: 640px) {
+  .rd-main { padding-block: var(--s-5); }
+  .rd-group { margin-top: var(--s-5); }
+  .rd-log li { grid-template-columns: 1fr auto; gap: 0 var(--s-3); }
+  .rd-log li > div { grid-row: 2; grid-column: 1 / -1; }
+}

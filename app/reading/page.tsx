@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { InkDefs } from "@/components/foomato";
 import { ThemeToggle, Wordmark } from "@/components/portfolio-shell";
 import { books, type Book } from "@/lib/reading";
+import "./reading.css";
 
 const description = "what I'm reading, one session at a time.";
 
@@ -25,67 +25,62 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const furthest = (book: Book) => Math.min(book.pages, Math.max(0, ...book.sessions.map((s) => s.to)));
 const lastRead = (book: Book) => book.sessions.reduce((last, s) => (s.date > last ? s.date : last), "");
 
-const order = { reading: 0, paused: 1, finished: 2 };
-const shelf = [...books].sort((a, b) => order[a.status] - order[b.status] || lastRead(b).localeCompare(lastRead(a)));
 const sessions = books.flatMap((b) => b.sessions);
+const groups = (
+  [
+    ["reading", "now"],
+    ["paused", "paused"],
+    ["finished", "finished"],
+  ] as const
+)
+  .map(([status, label]) => ({
+    label,
+    books: books.filter((b) => b.status === status).sort((a, b) => lastRead(b).localeCompare(lastRead(a))),
+  }))
+  .filter((group) => group.books.length > 0);
 
-function Shelf() {
+/** The whole book as one strip, with every session drawn at the pages it covered. */
+function PageStrip({ book }: { book: Book }) {
+  const at = book.status === "finished" ? book.pages : furthest(book);
+  const pct = (n: number) => `${(n / book.pages) * 100}%`;
   return (
-    <div className="rd-shelf inked">
-      <div className="rd-spines">
-        {shelf.map((book, i) => (
-          <a
-            key={book.title}
-            className="rd-spine"
-            href={`#book-${i}`}
-            style={v({ "--h": book.h, "--tall": `${150 + ((book.title.length * 17) % 50)}px`, "--thick": `${Math.min(64, 34 + book.pages / 25)}px` })}
-          >
-            <span>{book.title}</span>
-          </a>
-        ))}
-        {!shelf.length && <p className="hand rd-empty">nothing on the shelf yet. first book goes here</p>}
-      </div>
-      <div className="rd-plank" aria-hidden="true" />
+    <div className="rd-strip" role="img" aria-label={`${at} of ${book.pages} pages read, over ${plural(book.sessions.length, "session")}`}>
+      <span className="rd-strip-read" style={{ width: pct(at) }} />
+      {book.sessions.map((s) => (
+        <span key={`${s.date}-${s.from}`} className="rd-strip-session" style={{ left: pct(s.from - 1), width: pct(s.to - s.from + 1) }} />
+      ))}
     </div>
   );
 }
 
-function BookCard({ book, id }: { book: Book; id: string }) {
+function BookEntry({ book }: { book: Book }) {
   const at = furthest(book);
-  const done = book.status === "finished" ? 100 : Math.round((at / book.pages) * 100);
   const log = [...book.sessions].sort((a, b) => b.date.localeCompare(a.date) || b.from - a.from);
   return (
-    <article id={id} className="rd-book inked" style={v({ "--h": book.h })}>
+    <article className="rd-book" style={v({ "--h": book.h })}>
       <header>
-        <p className="label">
-          {book.status} · {book.author}
-        </p>
-        <h2 className="rd-title">{book.title}</h2>
-        {book.verdict && <p className="hand rd-verdict">{book.verdict}</p>}
+        <h3 className="rd-title">{book.title}</h3>
+        <p className="rd-meta">{book.author}</p>
       </header>
-      <div className="rd-progress">
-        <svg className="status-bar" viewBox="0 0 200 22" preserveAspectRatio="none" role="img" aria-label={`${done}% read`}>
-          <g filter="url(#ink-edge)">
-            {done > 0 && <path className="status-fill" d={`M3 4H${3 + done * 1.94}V18H4Z`} />}
-            <path className="status-track" d="M3 4 197 3 196 18 4 18Z" />
-          </g>
-        </svg>
-        <span className="label">{book.status === "finished" ? `all ${book.pages} pages` : `page ${at} of ${book.pages}`}</span>
+      {book.verdict && <p className="rd-body">{book.verdict}</p>}
+      <div>
+        <PageStrip book={book} />
+        <p className="rd-meta rd-count">{book.status === "finished" ? `${book.pages} pages` : `page ${at} of ${book.pages}`}</p>
       </div>
       {log.length > 0 && (
         <ol className="rd-log">
           {log.map((s) => (
             <li key={`${s.date}-${s.from}`}>
-              <time className="label" dateTime={s.date}>
+              <time className="rd-meta" dateTime={s.date}>
                 {formatDate(s.date)}
               </time>
               <div>
-                <p className="label">
+                <p>
                   pages {s.from} to {s.to}
-                  {s.minutes ? ` · ${s.minutes} min` : ""}
                 </p>
                 {s.note && <p className="rd-note">{s.note}</p>}
               </div>
+              {s.minutes && <span className="rd-meta">{s.minutes} min</span>}
             </li>
           ))}
         </ol>
@@ -97,8 +92,7 @@ function BookCard({ book, id }: { book: Book; id: string }) {
 export default function ReadingPage() {
   const pages = sessions.reduce((sum, s) => sum + s.to - s.from + 1, 0);
   return (
-    <div>
-      <InkDefs />
+    <div className="rd">
       <header className="site-header">
         <Wordmark />
         <div className="header-tools">
@@ -106,27 +100,26 @@ export default function ReadingPage() {
         </div>
       </header>
 
-      <main className="shell rd">
-        <section className="cs-hero">
-          <h1 className="cs-title">
-            reading<span className="cs-title-dot">.</span>
-          </h1>
-          <p className="hand cs-kicker">{description}</p>
-          <Shelf />
+      <main className="shell rd-main">
+        <header>
+          <h1 className="rd-display">reading</h1>
+          <p className="rd-lede">{description}</p>
           {sessions.length > 0 && (
-            <p className="label">
-              {plural(books.length, "book")} · {plural(sessions.length, "session")} · {plural(pages, "page")}
+            <p className="rd-meta rd-totals">
+              {plural(books.length, "book")}, {plural(sessions.length, "session")}, {plural(pages, "page")}
             </p>
           )}
-        </section>
+        </header>
 
-        {shelf.length > 0 && (
-          <section className="rd-books">
-            {shelf.map((book, i) => (
-              <BookCard key={book.title} book={book} id={`book-${i}`} />
+        {groups.map((group) => (
+          <section key={group.label} className="rd-group">
+            <h2 className="rd-heading">{group.label}</h2>
+            {group.books.map((book) => (
+              <BookEntry key={book.title} book={book} />
             ))}
           </section>
-        )}
+        ))}
+        {!groups.length && <p className="rd-group rd-empty">no books yet. the first one shows up here once I log a session.</p>}
       </main>
     </div>
   );
