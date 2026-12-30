@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ThemeToggle, Wordmark } from "@/components/portfolio-shell";
 import { books, type Book } from "@/lib/reading";
-import { Anatomy, BookEntry } from "./iso-book";
+import { BookEntry, Leaves } from "./book-entry";
+import { BookSection, OpenBook, Steps } from "./drawings";
 import "./reading.css";
 
 const description = "what I'm reading, one session at a time.";
@@ -16,54 +17,74 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "reading · ramaa", description },
 };
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const lastRead = (book: Book) => book.sessions.reduce((last, s) => (s.date > last ? s.date : last), "");
 
+const order = { reading: 0, paused: 1, finished: 2 };
+const shelf = [...books].sort((a, b) => order[a.status] - order[b.status] || lastRead(b).localeCompare(lastRead(a)));
 const sessions = books.flatMap((b) => b.sessions);
-const groups = (
-  [
-    ["reading", "reading now"],
-    ["paused", "on pause"],
-    ["finished", "finished"],
-  ] as const
-)
-  .map(([status, label]) => ({
-    label,
-    books: books.filter((b) => b.status === status).sort((a, b) => lastRead(b).localeCompare(lastRead(a))),
-  }))
-  .filter((group) => group.books.length > 0);
+const minutes = sessions.reduce((sum, s) => sum + (s.minutes ?? 0), 0);
+
+const count = (n: number, word: string) => ({ n: n.toLocaleString("en-US"), label: n === 1 ? word : `${word}s` });
+const stats = [
+  count(books.length, "book"),
+  count(sessions.length, "session"),
+  count(sessions.reduce((sum, s) => sum + s.to - s.from + 1, 0), "page"),
+  ...(minutes > 0 ? [count(minutes, "minute")] : []),
+];
 
 export default function ReadingPage() {
-  const pages = sessions.reduce((sum, s) => sum + s.to - s.from + 1, 0);
   return (
     <div className="rd">
-      <header className="rd-bar">
-        <Wordmark />
-        <ThemeToggle />
-      </header>
+      <div className="rd-band">
+        <header className="rd-bar">
+          <Wordmark />
+          <ThemeToggle />
+        </header>
+        <div className="rd-wrap rd-hero">
+          <h1 className="rd-h1">reading</h1>
+          <p className="rd-text">{description}</p>
+        </div>
+      </div>
 
-      <main className="rd-main">
-        <section className="rd-hero">
-          <div>
-            <h1 className="rd-display">reading</h1>
-            <p className="rd-lede">
-              {description}{" "}
-              {sessions.length > 0
-                ? `${plural(books.length, "book")}, ${plural(sessions.length, "session")} and ${plural(pages, "page")} so far.`
-                : "no books yet, the first one lands here soon."}
-            </p>
-          </div>
-          <Anatomy />
+      <main className="rd-wrap">
+        <div className="rd-panel rd-panel-hero">
+          <OpenBook />
+        </div>
+
+        <section className="rd-intro">
+          <p className="rd-statement">this is where I keep the books I read. every session gets logged with its pages, and with whatever stuck.</p>
+          <BookSection />
         </section>
 
-        {groups.map((group) => (
-          <section key={group.label} className="rd-group">
-            <h2 className="rd-heading">{group.label}</h2>
-            {group.books.map((book) => (
-              <BookEntry key={book.title} book={book} />
+        {sessions.length > 0 && (
+          <dl className="rd-stats">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>{stat.n}</dd>
+              </div>
             ))}
-          </section>
+          </dl>
+        )}
+
+        {shelf.map((book) => (
+          <BookEntry key={book.title} book={book} />
         ))}
+        {!shelf.length && (
+          <section className="rd-book">
+            <h2 className="rd-h2">the first book</h2>
+            <p className="rd-text">nothing logged yet. these sheets fill in as I read.</p>
+            <div className="rd-panel">
+              <Leaves pages={400} />
+            </div>
+          </section>
+        )}
+
+        <section className="rd-book">
+          <h2 className="rd-h2">how does a session work?</h2>
+          <p className="rd-text">four small steps, then the book goes back on the table.</p>
+          <Steps />
+        </section>
       </main>
     </div>
   );
