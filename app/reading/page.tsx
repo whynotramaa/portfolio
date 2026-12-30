@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ThemeToggle, Wordmark } from "@/components/portfolio-shell";
-import { books, type Book } from "@/lib/reading";
-import { BookEntry, Leaves } from "./book-entry";
+import Link from "next/link";
+import { books, notes, type Book } from "@/lib/reading";
+import { BookEntry } from "./book-entry";
 import "./reading.css";
 
 const description = "what I'm reading, one session at a time.";
@@ -59,15 +60,20 @@ export default function ReadingPage() {
         {shelf.map((book) => (
           <BookEntry key={book.title} book={book} />
         ))}
-        {!shelf.length && (
-          <section className="rd-book">
-            <h2 className="rd-h2">the first book</h2>
-            <p className="rd-text">nothing logged yet. these sheets fill in as I read.</p>
-            <div className="rd-panel">
-              <Leaves pages={400} />
-            </div>
-          </section>
-        )}
+        <section className="rd-book">
+          <h2 className="rd-h2">chapter notes</h2>
+          <ul className="rd-notes">
+            {notes.map((note) => (
+              <li key={note.href}>
+                <Link href={note.href}>
+                  <strong>{note.title}</strong>
+                  <span>{note.author}</span>
+                  <span>chapter {note.chapters.join(", ")}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </div>
   );

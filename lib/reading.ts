@@ -31,3 +31,13 @@ export type Book = {
   },
 */
 export const books: Book[] = [];
+
+/** Written-up chapters, each book on its own page. */
+export const notes = [
+  {
+    title: "How to Sell Anything to Anybody",
+    author: "Joe Girard",
+    href: "/reading/how-to-sell-anything-to-anybody",
+    chapters: ["01, the introduction"],
+  },
+];
