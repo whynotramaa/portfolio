@@ -103,7 +103,7 @@ export default function ChapterPage() {
 
         <section>
           <h2>Ask for Joe</h2>
-          <p> In a showroom, the people who wander in off the street are shared out among the salesmen, and most salesmen live on them. Once his system was running, Girard stopped taking his turn. He had no need to. Everyone he sold to had come in and asked for him by name, and out of every ten, about six had bought from him before. In the drawing they are the ones in pink.
+          <p> In a showroom, the people who wander in off the street are shared out among the salesmen, and most salesmen live on them. Once his system was running, Girard stopped taking his turn. He had no need to. Everyone he sold to had come in and asked for him by name, and out of every ten, about six had bought from him before. In the drawing they are the five in pink, and the one waving at the front.
           </p>
           <Queue />
           <p> Six in ten would be a good number for a bakery. He managed it with cars, which people buy every three or four years. If you sell something people want more often than that, he says, you have an easier job than he did.

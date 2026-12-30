@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { HerHairBack, HerHead, HimHead, skin, type Mood } from "./faces";
 
 /* The people and props every scene is built from. Feet stand on y = 0, a person is about 210 tall. */
 
-type Tone = "red" | "soft" | "paper" | "tan" | "ink";
+type Tone = "red" | "soft" | "paper" | "tan" | "ink" | "navy";
 type Point = [number, number];
 type Limb = [bend: Point, end: Point];
 
@@ -12,6 +13,7 @@ const tone: Record<Tone, string> = {
   paper: "var(--sheet)",
   tan: "var(--cover)",
   ink: "var(--ink)",
+  navy: "#34405a",
 };
 
 const hairs = {
@@ -21,9 +23,6 @@ const hairs = {
   curly: "M-22 -178C-36 -184 -32 -200 -22 -200C-22 -214 -4 -218 2 -210C12 -218 26 -210 23 -200C34 -196 32 -182 22 -178C20 -190 12 -194 2 -193C-10 -194 -18 -188 -22 -178Z",
   bald: "M-22 -176Q-26 -188 -20 -192Q-17 -184 -19 -174ZM22 -176Q26 -188 20 -192Q18 -184 20 -174Z",
 };
-
-/** Joe is the one with the quiff and the red jacket. */
-const QUIFF = "M-22 -177Q-28 -200 -14 -207Q-4 -220 14 -217Q31 -214 27 -198Q22 -190 8 -196Q-6 -199 -14 -190Q-17 -184 -17 -177Z";
 
 const mouths = {
   smile: "M0 -169Q6 -163 12 -169",
@@ -50,7 +49,8 @@ export function Person({
   flip,
   turn = 0,
   nod = 0,
-  joe,
+  who,
+  tint = "#e2b48c",
   shirt = "paper",
   legs = "tan",
   hair = "short",
@@ -67,48 +67,67 @@ export function Person({
   flip?: boolean;
   turn?: number;
   nod?: number;
-  joe?: boolean;
+  /** The two leads: him plays Joe, her plays the customer. */
+  who?: "him" | "her";
+  tint?: string;
   shirt?: Tone;
   legs?: Tone;
   hair?: keyof typeof hairs;
-  mouth?: keyof typeof mouths;
+  mouth?: Mood;
   back?: Limb;
   front?: Limb;
   left?: Limb;
   right?: Limb;
   held?: ReactNode;
 }) {
-  const top = joe ? "red" : shirt;
+  const top = who === "him" ? "red" : who === "her" ? "paper" : shirt;
+  const leg = who === "her" ? "ink" : legs;
+  const flesh = { fill: who ? skin[who] : tint };
   const foot = ([fx, fy]: Point) => `M${fx - 8} ${fy + 7}Q${fx - 9} ${fy - 5} ${fx + 3} ${fy - 4}Q${fx + 17} ${fy - 1} ${fx + 17} ${fy + 7}Z`;
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${turn} 0 -100)`}>
+      {who === "her" && (
+        <g transform={`translate(1 -188) rotate(${nod * 0.4}) scale(0.35)`}>
+          <HerHairBack />
+        </g>
+      )}
       <Tube from={[-14, -137]} limb={back} fill={top} />
-      <circle className="sc" cx={back[1][0]} cy={back[1][1]} r={7.5} />
-      <Tube from={[-8, -74]} limb={left} fill={legs} width={16} />
-      <Tube from={[8, -74]} limb={right} fill={legs} width={16} />
+      <circle className="sc" style={flesh} cx={back[1][0]} cy={back[1][1]} r={7.5} />
+      <Tube from={[-8, -74]} limb={left} fill={leg} width={16} />
+      <Tube from={[8, -74]} limb={right} fill={leg} width={16} />
       <path className="sc-ink" d={foot(left[1]) + foot(right[1])} />
-      <path className="sc" d="M-7 -162V-140H7V-162Z" />
-      <path className="sc" style={{ fill: tone[top] }} d="M-12 -148Q0 -143 12 -148Q22 -146 21 -132L18 -68H-18L-21 -132Q-22 -146 -12 -148Z" />
-      {joe && (
+      <path className="sc" style={flesh} d="M-7 -162V-140Q0 -134 7 -140V-162Z" />
+      <path
+        className="sc"
+        style={{ fill: tone[who === "her" ? "navy" : top] }}
+        d={who === "her" ? "M-11 -148Q0 -138 11 -148Q19 -146 18 -132L16 -106L28 -48Q0 -42 -28 -48L-16 -106L-18 -132Q-19 -146 -11 -148Z" : "M-12 -148Q0 -143 12 -148Q22 -146 21 -132L18 -68H-18L-21 -132Q-22 -146 -12 -148Z"}
+      />
+      {who === "him" && (
         <>
           <path className="sc" d="M-9 -147L1 -112L11 -147Q0 -143 -9 -147Z" />
           <path className="sc-ink" d="M-2 -143H5L4 -138L7 -121L2 -114L-3 -121L-1 -138Z" />
         </>
       )}
-      <g transform={`translate(0 -158) rotate(${nod}) scale(1.24) translate(0 158)`}>
-        <path className="sc" d="M-21 -184C-21 -199 -12 -205 1 -205C15 -205 22 -197 22 -183C22 -167 14 -157 2 -157C-12 -157 -21 -168 -21 -184Z" />
+      {who ? (
+        <g transform={`translate(1 ${who === "him" ? -194 : -188}) rotate(${nod}) scale(0.35)`}>
+          {who === "him" ? <HimHead mood={mouth} edge={7} /> : <HerHead mood={mouth} edge={7} />}
+        </g>
+      ) : (
+        <g transform={`translate(0 -158) rotate(${nod}) scale(1.24) translate(0 158)`}>
+        <path className="sc" style={flesh} d="M-21 -184C-21 -199 -12 -205 1 -205C15 -205 22 -197 22 -183C22 -167 14 -157 2 -157C-12 -157 -21 -168 -21 -184Z" />
         <circle className="sc-cheek" cx={-5} cy={-173} r={4} />
         <circle className="sc-cheek" cx={16.5} cy={-173} r={3.4} />
-        <path className="sc-ink" d={joe ? QUIFF : hairs[hair]} />
+        <path className="sc-ink" d={hairs[hair]} />
         <ellipse className="sc-dot" cx={0} cy={-181} rx={2} ry={2.8} />
         <ellipse className="sc-dot" cx={12} cy={-181} rx={2} ry={2.8} />
         <path className="sc-thin" d={mouth === "sad" ? "M-5 -188L2 -191M16 -188L11 -191" : mouth === "gasp" ? "M-4 -192Q0 -195 3 -192M10 -192Q14 -195 17 -192" : "M-4 -189Q0 -191 3 -189M10 -189Q13 -191 16 -189"} />
         <path className="sc-thin" d="M7 -180Q11 -175 6 -174" />
         <path className={mouth === "grin" || mouth === "gasp" ? "sc-mouth" : "sc-thin"} d={mouths[mouth]} />
       </g>
+      )}
       {held}
       <Tube from={[14, -137]} limb={front} fill={top} />
-      <circle className="sc" cx={front[1][0]} cy={front[1][1]} r={7.5} />
+      <circle className="sc" style={flesh} cx={front[1][0]} cy={front[1][1]} r={7.5} />
     </g>
   );
 }
