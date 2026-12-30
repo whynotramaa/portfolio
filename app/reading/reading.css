@@ -13,6 +13,8 @@ html:root:has(.rd) {
   --muted: #675d50;
   --line: #ddd3c1;
   --line-2: #a89d8b;
+  --cover: #dccbaa;
+  --sheet: #fffcf5;
   --accent: #d8432b;
   --accent-soft: #f6cfc4;
 }
@@ -23,6 +25,8 @@ html[data-theme="dark"]:root:has(.rd) {
   --muted: #b0a594;
   --line: #3d362d;
   --line-2: #7b7061;
+  --cover: #574c3c;
+  --sheet: #2f2923;
   --accent: #f2705a;
   --accent-soft: #5f2f26;
 }
