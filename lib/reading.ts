@@ -13,7 +13,7 @@ export type Book = {
   author: string;
   /** total pages */
   pages: number;
-  /** colour of its page strip, as a hue from 0 to 360 */
+  /** colour of its sessions, as a hue from 0 to 360 */
   h: number;
   status: "reading" | "finished" | "paused";
   /** one line verdict, once there is one */

@@ -1,72 +1,83 @@
 /*
   Design system for /reading.
-  Type:   DM Sans only. Four sizes, two weights. Hierarchy comes from size and grey.
-  Space:  multiples of 4, named 1 to 6.
-  Colour: the site's neutrals. A book's own hue is the only colour, and only on its strip.
+  Type:    DM Sans only, regular and medium. Size does the work, never boldness.
+  Drawing: 1.2px ink lines on a 30 degree isometric grid, paler hairlines for detail.
+  Colour:  paper and ink. Each book brings one hue, and it only ever appears dithered,
+           on pages that were actually read.
 */
+html:root:has(.rd) {
+  --bg: #f1f1eb;
+  --surface: #f1f1eb;
+  --ink: #2a1b1f;
+  --muted: #6d5f61;
+  --line: rgb(42 27 31 / 0.16);
+  --line-2: rgb(42 27 31 / 0.4);
+}
+html[data-theme="dark"]:root:has(.rd) {
+  --bg: #1f1417;
+  --surface: #1f1417;
+  --ink: #efeee7;
+  --muted: #ab9fa0;
+  --line: rgb(239 238 231 / 0.16);
+  --line-2: rgb(239 238 231 / 0.4);
+}
+
 .rd {
-  /* every shared component on this page falls back to sans too */
   --serif: var(--sans);
   --hand: var(--sans);
   --mono: var(--sans);
-
-  --t-small: 14px;
-  --t-body: 16px;
-  --t-title: clamp(22px, 3.4vw, 26px);
-  --t-display: clamp(44px, 8vw, 64px);
-  --strong: 600;
-
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 16px;
-  --s-4: 24px;
-  --s-5: 48px;
-  --s-6: 88px;
-
-  font-size: var(--t-body);
+  --h: 32;
+  --edge: clamp(20px, 4vw, 48px);
+  font-size: 18px;
   line-height: 1.5;
 }
-/* set on the book, because that is where --h lives */
-.rd-book {
-  --book: oklch(0.6 0.15 var(--h));
-  --book-soft: oklch(0.9 0.05 var(--h));
-}
-html[data-theme="dark"] .rd-book {
-  --book: oklch(0.74 0.13 var(--h));
-  --book-soft: oklch(0.36 0.06 var(--h));
-}
-.rd .wordmark { font-size: 18px; font-weight: var(--strong); letter-spacing: -0.02em; }
+.rd-tone { fill: oklch(0.64 0.21 var(--h)); }
+html[data-theme="dark"] .rd-tone { fill: oklch(0.72 0.17 var(--h)); }
 
 /* type */
-.rd-display { font-size: var(--t-display); font-weight: var(--strong); line-height: 1; letter-spacing: -0.035em; }
-.rd-title { font-size: var(--t-title); font-weight: var(--strong); line-height: 1.2; letter-spacing: -0.025em; overflow-wrap: anywhere; }
-.rd-heading { font-size: var(--t-body); font-weight: var(--strong); }
-.rd-lede { margin-top: var(--s-3); color: var(--muted); }
-.rd-body { max-width: 60ch; }
-.rd-meta { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rd-display { font-size: clamp(76px, 12.5vw, 168px); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.04em; }
+.rd-heading { font-size: clamp(34px, 4vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+.rd-title { font-size: clamp(27px, 2.8vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.rd-lede { max-width: 30ch; margin-top: 28px; font-size: clamp(19px, 1.8vw, 22px); color: var(--muted); }
+.rd .wordmark { font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
 
 /* layout */
-.rd-main { padding-block: var(--s-6); }
-.rd-totals { margin-top: var(--s-1); }
-.rd-group { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
-.rd-heading { padding-bottom: var(--s-2); border-bottom: 1px solid var(--line-2); margin-bottom: calc(var(--s-4) * -1); }
-.rd-empty { padding-top: var(--s-4); border-top: 1px solid var(--line-2); color: var(--muted); }
-.rd-book { display: grid; gap: var(--s-3); }
+.rd-bar { display: flex; align-items: center; justify-content: space-between; padding: 22px var(--edge); }
+.rd-main { width: min(1280px, 100%); margin-inline: auto; padding: 0 var(--edge) 120px; }
+.rd-hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 40px; min-height: calc(100svh - 84px); padding-bottom: 60px; }
+.rd-group { padding-top: 72px; }
+.rd-book { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 7vw, 104px); align-items: center; padding-block: 64px; }
+.rd-book + .rd-book { border-top: 1px solid var(--line); }
 
-/* page strip */
-.rd-strip { position: relative; height: 32px; border-radius: 6px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-.rd-strip span { position: absolute; inset-block: 0; }
-.rd-strip-read { left: 0; background: var(--book-soft); }
-.rd-strip-session { min-width: 3px; background: var(--book); border-right: 2px solid var(--bg); }
-.rd-count { margin-top: var(--s-2); }
+/* drawing */
+.rd svg:is(.rd-anatomy, .rd-block) { display: block; width: 100%; height: auto; overflow: visible; }
+.rd-block { max-width: 520px; }
+.rd-paper { fill: var(--bg); }
+.rd-line, .rd-hair { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.rd-hair { stroke: var(--line-2); stroke-width: 1; }
+.rd-dot { fill: var(--ink); }
+.rd-callouts text { font-size: 19px; fill: var(--ink); }
+.rd-part { animation: rd-open 1.3s var(--ease) 0.35s backwards; }
+.rd-callouts { animation: fade-in 0.6s 1.2s backwards; }
+@keyframes rd-open { from { translate: var(--dx, 0) var(--dy, 0); } }
+.rd-piece { transition: translate 0.45s var(--ease); }
+.rd-piece[data-out] { translate: 25.98px 15px; }
 
-/* session log */
-.rd-log { display: grid; gap: var(--s-3); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
-.rd-log li { display: grid; grid-template-columns: 112px 1fr auto; gap: var(--s-3); align-items: baseline; }
-.rd-note { max-width: 56ch; color: var(--muted); }
-@media (max-width: 640px) {
-  .rd-main { padding-block: var(--s-5); }
-  .rd-group { margin-top: var(--s-5); }
-  .rd-log li { grid-template-columns: 1fr auto; gap: 0 var(--s-3); }
-  .rd-log li > div { grid-row: 2; grid-column: 1 / -1; }
+/* book text */
+.rd-by { margin-top: 8px; color: var(--muted); }
+.rd-verdict { margin-top: 20px; font-size: 21px; line-height: 1.4; }
+.rd-log { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rd-log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); transition: border-color 0.2s; }
+.rd-log li[data-on] { border-color: var(--ink); }
+.rd-when, .rd-log p { font-size: 16px; color: var(--muted); }
+.rd-log p { flex-basis: 100%; max-width: 52ch; }
+
+@media (max-width: 860px) {
+  .rd-hero { grid-template-columns: 1fr; align-content: start; min-height: 0; padding-top: 40px; }
+  .rd-book { grid-template-columns: 1fr; padding-block: 48px; }
+  .rd-callouts text { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-part, .rd-callouts { animation: none; }
+  .rd-piece { transition: none; }
 }
