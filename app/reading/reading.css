@@ -2,14 +2,12 @@
   Design system for /reading.
   Type:    DM Sans only, regular and medium, tight on headings.
   Surface: warm paper, one tinted band, large rounded panels. No shadows.
-  Drawing: flat. Bold outlines inside the hero panel, hairlines with measurements outside it.
-  Colour:  one accent, the ribbon. It only marks pages that were read.
+  Images:  none. The sheets are the only graphic, because they show what was read.
+  Colour:  one accent. It only marks pages that were read.
 */
 html:root:has(.rd) {
   --bg: #faf7f0;
   --band: #f3ecdf;
-  --tan: #e8dcc6;
-  --cover: #d3c3a5;
   --surface: transparent;
   --ink: #27211b;
   --muted: #675d50;
@@ -21,8 +19,6 @@ html:root:has(.rd) {
 html[data-theme="dark"]:root:has(.rd) {
   --bg: #1b1815;
   --band: #25211c;
-  --tan: #332d25;
-  --cover: #4b4235;
   --ink: #f3ede1;
   --muted: #b0a594;
   --line: #3d362d;
@@ -44,7 +40,6 @@ html[data-theme="dark"]:root:has(.rd) {
 .rd-h1 { font-size: clamp(60px, 8vw, 96px); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em; }
 .rd-h2 { font-size: clamp(34px, 4vw, 48px); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; overflow-wrap: anywhere; }
 .rd-text { max-width: 44ch; margin-top: 16px; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; }
-.rd-statement { max-width: 22ch; font-size: clamp(25px, 2.7vw, 32px); font-weight: 500; line-height: 1.28; letter-spacing: -0.025em; }
 .rd-small { font-size: 16px; color: var(--muted); }
 .rd .wordmark { font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
 
@@ -52,34 +47,15 @@ html[data-theme="dark"]:root:has(.rd) {
 .rd-band { background: var(--band); }
 .rd-bar { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
 .rd-hero { padding-block: clamp(56px, 9vw, 108px) clamp(56px, 7vw, 84px); }
-.rd main { padding-block: 40px 140px; }
+.rd main { padding-block: 0 140px; }
 .rd-panel { padding: clamp(20px, 3.4vw, 40px); border-radius: 28px; background: var(--band); }
-.rd-panel-hero { padding: 0; background: var(--tan); overflow: hidden; }
-.rd-intro { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 48px; padding-block: 120px; }
-.rd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; padding-top: 48px; border-top: 1px solid var(--line); }
+.rd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; margin: 56px 0 0; padding-top: 32px; border-top: 1px solid var(--line-2); }
 .rd-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .rd-stats dd { font-size: clamp(46px, 5.4vw, 66px); font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; }
 .rd-stats dt { margin-top: 8px; color: var(--muted); }
-.rd-book { padding-top: 120px; }
+.rd-book { padding-top: 104px; }
 .rd-book > .rd-panel, .rd-split { margin-top: 40px; }
 .rd-split { display: grid; grid-template-columns: 2fr 1fr; align-items: start; gap: 48px; }
-
-/* drawings */
-.rd svg { overflow: visible; }
-.rd-open { display: block; width: 100%; height: clamp(300px, 48vw, 580px); }
-.rd-open :is(.rd-cover, .rd-sheet, .rd-ribbon) { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-.rd-cover { fill: var(--cover); }
-.rd-sheet { fill: var(--bg); }
-.rd-ribbon { fill: var(--accent); }
-.rd-soft { fill: var(--accent-soft); }
-.rd-thin { fill: none; stroke: var(--line-2); stroke-width: 2; stroke-linecap: round; }
-.rd-mark, .rd-ribbon-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rd-open .rd-mark { stroke-width: 4; }
-.rd-fine { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-.rd-faint { fill: none; stroke: var(--line-2); stroke-width: 1; }
-.rd-axis { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 12 4 2 4; }
-.rd-section { display: block; width: 100%; height: auto; }
-.rd-labels text { font-size: 16px; fill: var(--muted); }
 
 /* leaves: one small sheet per few pages */
 .rd-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 28px; font-variant-numeric: tabular-nums; }
@@ -89,8 +65,6 @@ html[data-theme="dark"]:root:has(.rd) {
 .rd-leaves [data-state] { border-color: var(--accent); background: var(--accent-soft); }
 .rd-leaves [data-state="on"] { background: var(--accent); }
 .rd-leaves [data-state="dim"] { border-color: var(--line-2); }
-.rd-leaf { fill: none; stroke: var(--line-2); stroke-width: 1.2; }
-.rd-leaf-read { fill: var(--accent-soft); stroke: var(--accent); }
 
 /* session list */
 .rd-log { margin: 16px 0 0; padding: 0; list-style: none; }
@@ -100,19 +74,9 @@ html[data-theme="dark"]:root:has(.rd) {
 .rd-log button[aria-pressed="true"] { font-weight: 500; }
 .rd-when { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; color: var(--muted); }
 
-/* steps on a ruler */
-.rd-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 48px 0 0; padding: 0; list-style: none; }
-.rd-steps svg { display: block; width: min(200px, 100%); height: auto; margin-bottom: 28px; }
-.rd-steps h3 { position: relative; padding: 24px 16px 0 0; border-top: 1.4px solid var(--ink); font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
-.rd-steps h3::before { content: ""; position: absolute; left: 0; top: -6px; height: 11px; border-left: 1.4px solid var(--ink); }
-.rd-steps p { max-width: 22ch; padding-right: 16px; color: var(--muted); }
-
 @media (max-width: 860px) {
-  .rd main { padding-block: 20px 96px; }
-  .rd-intro { grid-template-columns: 1fr; padding-block: 72px; }
-  .rd-book { padding-top: 88px; }
+  .rd main { padding-block: 0 96px; }
+  .rd-book { padding-top: 72px; }
   .rd-split { grid-template-columns: 1fr; gap: 32px; }
-  .rd-steps { grid-template-columns: 1fr 1fr; row-gap: 48px; }
   .rd-panel { border-radius: 22px; }
-  .rd-labels text { font-size: 19px; }
 }
